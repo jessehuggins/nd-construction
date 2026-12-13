@@ -55,7 +55,7 @@ def emit(im, out_base, sizes):
 def main():
     if len(sys.argv) < 2: print(__doc__); sys.exit(1)
     csv_path = pathlib.Path(sys.argv[1]).resolve()
-    site = pathlib.Path(__file__).resolve().parent.parent / (sys.argv[sys.argv.index("--site") + 1] if "--site" in sys.argv else "preview")
+    site = pathlib.Path(__file__).resolve().parent.parent / (sys.argv[sys.argv.index("--site") + 1] if "--site" in sys.argv else ".")
     work = site / "assets" / "work"; work.mkdir(parents=True, exist_ok=True)
     for f in work.glob("*"):  # rebuild from scratch
         if f.suffix in (".jpg", ".webp"): f.unlink()

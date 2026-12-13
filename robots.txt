@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
-Disallow: /preview/
 
 Sitemap: https://cardenhall-tech.github.io/nd-construction/sitemap.xml
