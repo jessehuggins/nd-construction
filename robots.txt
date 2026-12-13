@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://cardenhall-tech.github.io/nd-construction/sitemap.xml
+Sitemap: https://ndconstructionaz.com/sitemap.xml
