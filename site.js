@@ -74,7 +74,7 @@
       var cover = it.after || it.image;
       var wide = it.wide && current === "all";
       var sizesAttr = wide ? "(min-width:1100px) 50vw, (min-width:760px) 66vw, 100vw" : "(min-width:1100px) 25vw, (min-width:760px) 33vw, 50vw";
-      return '<li class="' + (wide ? "wide" : "") + '"><button type="button" class="tile" data-i="' + visible.indexOf(it) + '" aria-label="View larger: ' + esc(it.caption) + '">' +
+      return '<li class="' + (wide ? "wide" : "") + '"><button type="button" class="tile" data-i="' + visible.indexOf(it) + '" aria-label="View larger: ' + esc(catLabel(it.category) + " " + it.caption) + (it.before ? " before and after" : "") + '">' +
         pic(cover, sizesAttr, false) + (it.before ? '<span class="tile-ba">Before / after</span>' : "") +
         '<span class="tile-cap"><small>' + esc(catLabel(it.category)) + "</small>" + esc(it.caption) + "</span></button></li>";
     }).join("");

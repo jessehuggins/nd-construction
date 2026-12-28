@@ -277,3 +277,55 @@ em.accent{font-style:italic;color:var(--red-soft)}
 .lb-figure{position:relative}
 .lb-figure > picture img{position:absolute;inset:0;margin:auto;width:auto;height:auto;max-width:100%;max-height:100%}
 .lightbox :focus-visible{outline-color:#fff}
+
+/* Header estimate CTA */
+.header-cta,.header-cta-mobile{display:none}
+.header-phone{display:none;font-weight:600;text-decoration:none;white-space:nowrap}
+@media(min-width:980px){
+  .header-cta{display:inline-flex;min-height:46px;padding:10px 18px}
+  .header-phone{display:inline}
+  .header-call{display:none}
+}
+@media(max-width:979px){
+  .header-cta-mobile{display:inline-flex;min-height:44px;padding:8px 12px;font-size:.82rem;margin-left:auto}
+  .menu-btn{margin-left:8px}
+}
+
+/* Estimate form */
+.estimate-form{display:grid;gap:16px;background:#fff;color:var(--text);padding:clamp(20px,4vw,32px);border-top:3px solid var(--red)}
+.on-dark .estimate-form,.hero .estimate-form{box-shadow:0 16px 40px rgba(0,0,0,.18)}
+.form-grid{display:grid;gap:16px}
+@media(min-width:760px){.form-grid.two{grid-template-columns:1fr 1fr}}
+.field{display:grid;gap:6px}
+.field label,.field .label{font-weight:600;font-size:.92rem}
+.field .hint{font-size:.82rem;color:var(--muted);margin:0}
+.field input,.field select,.field textarea{width:100%;min-height:48px;padding:12px 14px;border:1px solid var(--line);border-radius:var(--radius);font:inherit;background:#fff;color:var(--text)}
+.field textarea{min-height:140px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{outline:3px solid var(--red);outline-offset:1px}
+.hp{position:absolute!important;left:-10000px;width:1px;height:1px;overflow:hidden}
+.photo-list{margin:0;font-size:.88rem;color:var(--muted)}
+.form-status{margin:0;padding:12px 14px;border-radius:var(--radius);background:var(--ivory)}
+.form-status.is-err{background:#fdecec;color:#7a1d1d}
+.form-status.is-ok{background:#eaf6ea;color:#1d4d1d}
+.form-backups{font-size:.92rem;color:var(--muted)}
+.form-backups a{color:var(--red-d)}
+
+/* Reviews */
+.review-summary{margin:0 0 24px;color:var(--muted)}
+.review-grid{display:grid;gap:16px}
+@media(min-width:800px){.review-grid{grid-template-columns:1fr 1fr}}
+.review-card{margin:0;padding:24px;background:var(--ivory);border-top:3px solid var(--red)}
+.review-stars{color:var(--red);letter-spacing:.12em;margin-bottom:10px}
+.review-card blockquote{margin:0}
+.review-card p{margin:0 0 14px}
+.review-card figcaption{font-size:.88rem;color:var(--muted)}
+.review-card figcaption a{color:inherit}
+.owner-pending,.pending-block{margin-top:24px;padding:18px;border:1px dashed var(--line);background:#fff}
+.pending-note{color:var(--muted)}
+
+/* Service cards as links */
+a.service{text-decoration:none;color:inherit}
+a.service:hover h3{color:var(--red)}
+.related{display:flex;flex-wrap:wrap;gap:10px 18px;margin-top:28px}
+.crumb{font-size:.88rem;color:var(--muted);margin:0 0 18px}
+.crumb a{color:inherit}
