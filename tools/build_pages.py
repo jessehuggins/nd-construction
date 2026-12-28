@@ -184,7 +184,7 @@ def form_html(depth, service_value=""):
     opts = "\n".join(
         f'<option value="{v}"{" selected" if v == service_value else ""}>{l}</option>' for v, l in options
     )
-    return f"""<form class="estimate-form" data-root="{r}" action="https://formsubmit.co/ndconstructionaz@gmail.com" method="POST" enctype="multipart/form-data" novalidate>
+    return f"""<form class="estimate-form" data-root="{r}" action="https://formsubmit.co/dff2f736cae556466f198e70a886eb67" method="POST" enctype="multipart/form-data" novalidate>
   <input type="hidden" name="lead_source" value="">
   <input type="hidden" name="utm_source" value="">
   <input type="hidden" name="utm_medium" value="">
@@ -227,6 +227,14 @@ def form_html(depth, service_value=""):
     <p class="photo-list">No photos selected. You can attach several pictures of the job.</p>
   </div>
   <p class="form-status" hidden></p>
+  <div class="form-fallback" hidden>
+    <p>The website could not confirm that this request was delivered. Your details are still filled in. Call, text, or email them now so the job is not lost. If you email, attach any photos again.</p>
+    <div class="btn-row">
+      <a class="btn btn-primary" href="tel:+14805805168">Call (480) 580-5168</a>
+      <a class="btn btn-outline" data-fallback-text href="sms:+14805805168">Text (480) 580-5168</a>
+      <a class="btn btn-outline" data-fallback-mail href="mailto:ndconstructionaz@gmail.com">Email these details</a>
+    </div>
+  </div>
   <button class="btn btn-primary" type="submit">Send estimate request</button>
   <p class="form-backups">Prefer to talk? Call <a href="tel:+14805805168">(480) 580-5168</a>, text photos, or email <a href="mailto:ndconstructionaz@gmail.com">ndconstructionaz@gmail.com</a>.</p>
   <noscript><p class="form-backups">JavaScript is off. This form still emails ND Construction. You can also use the phone and email links above.</p></noscript>
@@ -522,8 +530,8 @@ def build_estimate():
 <section class="hero hero--texture page-hero" aria-labelledby="hero-h">
   <div class="wrap hero-inner">
     <p class="eyebrow">Thank you</p>
-    <h1 id="hero-h">We received your request.</h1>
-    <p class="lede">ND Construction will follow up using the phone or email you sent. If you need us sooner, call (480) 580-5168.</p>
+    <h1 id="hero-h">Request confirmed.</h1>
+    <p class="lede" id="thanks-copy">FormSubmit confirmed this estimate request. ND Construction will follow up using the phone or email you sent. If you need us sooner, call (480) 580-5168.</p>
     <div class="btn-row">
       <a class="btn btn-primary" href="tel:+14805805168">Call (480) 580-5168</a>
       <a class="btn btn-outline" href="../../">Back to home</a>

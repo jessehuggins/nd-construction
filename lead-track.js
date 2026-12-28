@@ -54,6 +54,16 @@
     existing = data;
   }
   window.ND_LEAD = existing;
+  var thanksCopy = document.getElementById("thanks-copy");
+  var thanksH = document.getElementById("hero-h");
+  if (thanksCopy && /request-estimate\/thanks/.test(location.pathname)) {
+    var confirmed = null;
+    try { confirmed = JSON.parse(sessionStorage.getItem("nd_conversion_v1") || "null"); } catch (e) { confirmed = null; }
+    if (!confirmed || !confirmed.detail || !confirmed.detail.confirmed) {
+      if (thanksH) thanksH.textContent = "We could not confirm this request.";
+      thanksCopy.innerHTML = 'If you just sent the form, call <a href="tel:+14805805168">(480) 580-5168</a>, text that number, or email <a href="mailto:ndconstructionaz@gmail.com">ndconstructionaz@gmail.com</a> so the job is not lost.';
+    }
+  }
   window.ND_MARK_CONVERSION = function (detail) {
     var payload = {
       type: "estimate_form_submit",

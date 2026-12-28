@@ -6,12 +6,51 @@
   if (!forms.length) return;
 
   function $(form, name) { return form.querySelector('[name="' + name + '"]'); }
+  function val(form, name) {
+    var el = $(form, name);
+    return el ? String(el.value || "").trim() : "";
+  }
   function setStatus(form, msg, kind) {
     var el = form.querySelector(".form-status");
     if (!el) return;
     el.hidden = !msg;
     el.textContent = msg || "";
     el.className = "form-status" + (kind ? " is-" + kind : "");
+  }
+  function hideFallback(form) {
+    var box = form.querySelector(".form-fallback");
+    if (box) box.hidden = true;
+  }
+  function mailtoHref(form) {
+    var lines = [
+      "Name: " + val(form, "name"),
+      "Phone: " + val(form, "phone"),
+      "Email: " + val(form, "email"),
+      "Address: " + val(form, "address"),
+      "ZIP: " + val(form, "zip"),
+      "Service: " + val(form, "service_type"),
+      "Timeline: " + val(form, "timeline"),
+      "Budget: " + val(form, "budget"),
+      "",
+      val(form, "description")
+    ];
+    return "mailto:ndconstructionaz@gmail.com?subject=" +
+      encodeURIComponent("Estimate request from " + (val(form, "name") || "website")) +
+      "&body=" + encodeURIComponent(lines.join("\n"));
+  }
+  function smsHref(form) {
+    var body = "Estimate request from " + val(form, "name") + ". " + val(form, "description");
+    return "sms:+14805805168?&body=" + encodeURIComponent(body.slice(0, 300));
+  }
+  function showFallback(form, reason) {
+    var box = form.querySelector(".form-fallback");
+    setStatus(form, reason || "The estimate request was not confirmed.", "err");
+    if (!box) return;
+    box.hidden = false;
+    var mail = box.querySelector("[data-fallback-mail]");
+    var text = box.querySelector("[data-fallback-text]");
+    if (mail) mail.setAttribute("href", mailtoHref(form));
+    if (text) text.setAttribute("href", smsHref(form));
   }
   function digits(s) { return String(s || "").replace(/\D/g, ""); }
   function compressImage(file) {
@@ -55,13 +94,13 @@
     if (urlField) urlField.value = location.href;
   }
   function validate(form) {
-    var name = $(form, "name").value.trim();
-    var phone = $(form, "phone").value.trim();
-    var email = $(form, "email").value.trim();
-    var address = $(form, "address").value.trim();
-    var zip = $(form, "zip").value.trim();
-    var service = $(form, "service_type").value;
-    var description = $(form, "description").value.trim();
+    var name = val(form, "name");
+    var phone = val(form, "phone");
+    var email = val(form, "email");
+    var address = val(form, "address");
+    var zip = val(form, "zip");
+    var service = val(form, "service_type");
+    var description = val(form, "description");
     if (!name) return "Please enter your name.";
     if (digits(phone).length < 10) return "Please enter a phone number with at least 10 digits.";
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return "Please enter a valid email address.";
@@ -84,6 +123,11 @@
     }
     return out;
   }
+  function ajaxEndpoint() {
+    var action = cfg.formsubmitAction || "";
+    if (action.indexOf("/ajax/") !== -1) return action;
+    return action.replace("https://formsubmit.co/", "https://formsubmit.co/ajax/");
+  }
   function buildData(form, files, mode) {
     var fd = new FormData();
     ["name", "phone", "email", "address", "zip", "service_type", "description", "timeline", "budget",
@@ -97,47 +141,54 @@
       fd.append("_subject", "Estimate request from ndconstructionaz.com");
       fd.append("_template", "table");
       fd.append("_captcha", "false");
-      fd.append("_honey", ($(form, "company_website") || {}).value || "");
+      fd.append("_honey", val(form, "company_website"));
       fd.append("_url", location.href);
-      var next = $(form, "_next");
-      if (next && next.value) fd.append("_next", next.value);
     } else if (mode === "punchbillpro") {
       fd.append("form_key", cfg.formKey || "");
     }
     return fd;
   }
+  function fetchWithTimeout(url, options, ms) {
+    var ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
+    var timer = null;
+    var opts = options || {};
+    if (ctrl) opts.signal = ctrl.signal;
+    var timeout = new Promise(function (_, reject) {
+      timer = setTimeout(function () {
+        if (ctrl) ctrl.abort();
+        reject(new Error("The request timed out before FormSubmit confirmed it."));
+      }, ms || 15000);
+    });
+    return Promise.race([fetch(url, opts), timeout]).finally(function () {
+      if (timer) clearTimeout(timer);
+    });
+  }
+  function confirmed(data) {
+    return data && (data.success === true || data.success === "true");
+  }
   async function postEmail(form, files) {
-    var endpoint = (cfg.formsubmitAction || "").replace("https://formsubmit.co/", "https://formsubmit.co/ajax/");
-    var res = await fetch(endpoint, {
+    var res = await fetchWithTimeout(ajaxEndpoint(), {
       method: "POST",
       body: buildData(form, files, "email"),
       headers: { Accept: "application/json" }
-    });
+    }, cfg.submitTimeoutMs || 15000);
     var data = {};
     try { data = await res.json(); } catch (e) { data = {}; }
-    var ok = data.success === true || data.success === "true";
-    if (!ok) {
-      var msg = data.message || "The estimate request could not be sent.";
+    if (!confirmed(data)) {
+      var msg = data.message || "FormSubmit did not confirm the estimate request.";
       if (/activat/i.test(msg)) {
-        msg = "The form needs a one-time activation click in the ND Construction inbox before requests can arrive. Please call or email us in the meantime.";
+        msg = "The form is waiting on a one-time activation click in the ND Construction inbox, so this request was not delivered.";
       }
       throw new Error(msg);
     }
     return data;
   }
-  function putFiles(form, files) {
-    var input = form.querySelector('input[name="photos[]"]');
-    if (!input || !files.length || typeof DataTransfer === "undefined") return;
-    var dt = new DataTransfer();
-    files.forEach(function (file) { dt.items.add(file); });
-    input.files = dt.files;
-  }
   async function postPunchbill(form, files) {
     if (!cfg.punchbillproEndpoint) throw new Error("PunchBillPro endpoint is not configured.");
-    var res = await fetch(cfg.punchbillproEndpoint, {
+    var res = await fetchWithTimeout(cfg.punchbillproEndpoint, {
       method: "POST",
       body: buildData(form, files, "punchbillpro")
-    });
+    }, cfg.submitTimeoutMs || 15000);
     var data = {};
     try { data = await res.json(); } catch (e) { data = {}; }
     if (res.status !== 201) throw new Error(data.error || "PunchBillPro did not accept the request.");
@@ -168,8 +219,9 @@
     form.addEventListener("submit", async function (e) {
       e.preventDefault();
       fillTracking(form);
+      hideFallback(form);
       var honey = $(form, "company_website");
-      if (honey && honey.value) { setStatus(form, "Thanks. Your request was received.", "ok"); return; }
+      if (honey && honey.value) { setStatus(form, "", ""); return; }
       if (Date.now() - started < (cfg.minFillMs || 2500)) {
         setStatus(form, "Please take a moment to review the form, then send it again.", "err");
         return;
@@ -181,25 +233,15 @@
       setStatus(form, "Sending your request…", "");
       try {
         var files = await filesFrom(form);
-        if (cfg.mode === "punchbillpro") {
-          await postPunchbill(form, files);
-          if (window.ND_MARK_CONVERSION) window.ND_MARK_CONVERSION({ mode: "punchbillpro", photos: files.length });
-          var thanks = $(form, "_next");
-          location.href = thanks && thanks.value ? thanks.value : "request-estimate/thanks/";
-          return;
-        }
-        if (files.length) {
-          putFiles(form, files);
-          if (window.ND_MARK_CONVERSION) window.ND_MARK_CONVERSION({ mode: "email", photos: files.length, transport: "native" });
-          HTMLFormElement.prototype.submit.call(form);
-          return;
-        }
-        await postEmail(form, files);
-        if (window.ND_MARK_CONVERSION) window.ND_MARK_CONVERSION({ mode: "email", photos: 0, transport: "ajax" });
-        var thanksUrl = $(form, "_next");
-        location.href = thanksUrl && thanksUrl.value ? thanksUrl.value : "request-estimate/thanks/";
+        if (cfg.mode === "punchbillpro") await postPunchbill(form, files);
+        else await postEmail(form, files);
+        if (window.ND_MARK_CONVERSION) window.ND_MARK_CONVERSION({ mode: cfg.mode || "email", photos: files.length, confirmed: true });
+        var thanks = $(form, "_next");
+        location.href = thanks && thanks.value ? thanks.value : "request-estimate/thanks/";
       } catch (ex) {
-        setStatus(form, (ex && ex.message ? ex.message : "Something went wrong.") + " You can also call (480) 580-5168 or email ndconstructionaz@gmail.com.", "err");
+        var raw = ex && ex.message ? ex.message : "";
+        if (ex && (ex.name === "AbortError" || /abort/i.test(raw))) raw = "The request timed out before FormSubmit confirmed it.";
+        showFallback(form, (raw || "The estimate request was not confirmed.") + " Your details are still on this page.");
         if (btn) { btn.disabled = false; btn.textContent = btn.dataset.label || "Send estimate request"; }
       }
     });
