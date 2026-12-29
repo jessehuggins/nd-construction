@@ -1,0 +1,83 @@
+{
+  "note": "Verified customer reviews only. Add new sources (for example Google) as additional items. Never invent or reword quotes. Trimmed excerpts keep an ellipsis.",
+  "yelp": {
+    "url": "https://www.yelp.com/biz/nd-construction-mesa",
+    "businessName": "ND Construction",
+    "claimed": true,
+    "rating": 4.6,
+    "reviewCount": 31,
+    "ratingReadLiveFromYelp": true,
+    "ratingReadAt": "2026-12-28",
+    "ratingNote": "4.6 stars and 31 reviews were read from the live Yelp business page on 2026-12-28. Yahoo Local currently republishes a stale 4.5 average for the same 31-review count."
+  },
+  "items": [
+    {
+      "id": "yelp-dave-w-2023-06-03",
+      "source": "yelp",
+      "sourceUrl": "https://www.yelp.com/biz/nd-construction-mesa",
+      "stars": 5,
+      "reviewer": "Dave W.",
+      "city": null,
+      "date": "2023-06-03",
+      "dateDisplay": "6/3/2023",
+      "quote": "We have been using Jesse and his team for several months now. Our daughter actually used him first for work at her house and when we needed a handy man she told us about her great experience with...",
+      "trimmed": true,
+      "verifiedFrom": "Yelp review republished on Yahoo Local, with 5-star rating confirmed visually on 2026-12-28. Direct Yelp page fetch was blocked from the build environment, so the public excerpt is quoted as shown.",
+      "featuredOn": ["home", "reviews", "repairs", "remodeling"]
+    },
+    {
+      "id": "yelp-tom-j-2025-12-03",
+      "source": "yelp",
+      "sourceUrl": "https://www.yelp.com/biz/nd-construction-mesa",
+      "stars": 5,
+      "reviewer": "Tom J.",
+      "city": null,
+      "date": "2025-12-03",
+      "dateDisplay": "12/3/2025",
+      "quote": "Excellent work done on a few wall repairs which were needed to be taken care of and now done with great care and quality.",
+      "trimmed": false,
+      "verifiedFrom": "Yelp review republished on Yahoo Local, with 5-star rating confirmed visually on 2026-12-28.",
+      "featuredOn": ["home", "reviews", "repairs", "drywall", "property-managers"]
+    },
+    {
+      "id": "yelp-sofie-m-2025-01-31",
+      "source": "yelp",
+      "sourceUrl": "https://www.yelp.com/biz/nd-construction-mesa",
+      "stars": 5,
+      "reviewer": "Sofie M.",
+      "city": null,
+      "date": "2025-01-31",
+      "dateDisplay": "1/31/2025",
+      "quote": "Jesse was super responsive to our request and messaged with questions to help determine the scope of the work. He sent a quote and came in person to assess. They were able to start the project...",
+      "trimmed": true,
+      "verifiedFrom": "Yelp review republished on Yahoo Local, with 5-star rating confirmed visually on 2026-12-28. Direct Yelp page fetch was blocked from the build environment, so the public excerpt is quoted as shown.",
+      "featuredOn": ["home", "reviews", "plumbing", "electrical"]
+    },
+    {
+      "id": "yelp-ketura-l-2025-06-05",
+      "source": "yelp",
+      "sourceUrl": "https://www.yelp.com/biz/nd-construction-mesa",
+      "stars": 5,
+      "reviewer": "Ketura L.",
+      "city": null,
+      "date": "2025-06-05",
+      "dateDisplay": "6/5/2025",
+      "quote": "Very easy to work with, great communication, and high quality work! All of the team worked very hard and stayed late when needed. They were all very professional and friendly. Highly recommend",
+      "trimmed": false,
+      "verifiedFrom": "Yelp review republished on Yahoo Local, with 5-star rating confirmed visually on 2026-12-28.",
+      "featuredOn": ["home", "reviews", "property-managers", "property-maintenance", "remodeling"]
+    }
+  ],
+  "pendingOwnerReview": {
+    "reason": "Yelp blocked automated access to the full review pages (?start=0/10/20) from this environment. These owner-named five-star reviews still need verbatim text, city, and date confirmed on the live Yelp page before they can be published.",
+    "needed": [
+      "Dave W. full untrimmed review text and city (owner noted Gold Canyon, 6/3/2023)",
+      "Tom J. city (owner noted Gilbert, 12/3/2025)",
+      "Denise H. (owner noted Mesa, 12/20/2024)",
+      "Sofie M. full untrimmed review text and city (1/31/2025)",
+      "Cory P. (owner noted Mesa, 3/10/2022)",
+      "Skylor S. (owner noted Tempe, 11/24/2023)",
+      "Ketura L. city if shown on Yelp (6/5/2025)"
+    ]
+  }
+}
