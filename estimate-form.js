@@ -126,7 +126,7 @@
   function ajaxEndpoint() {
     var action = cfg.formsubmitAction || "";
     if (action.indexOf("/ajax/") !== -1) return action;
-    return action.replace("https://formsubmit.co/", "https://formsubmit.co/ajax/");
+    return action.replace("https://gforms.org/", "https://gforms.org/ajax/");
   }
   function buildData(form, files, mode) {
     var fd = new FormData();
@@ -156,7 +156,7 @@
     var timeout = new Promise(function (_, reject) {
       timer = setTimeout(function () {
         if (ctrl) ctrl.abort();
-        reject(new Error("The request timed out before FormSubmit confirmed it."));
+        reject(new Error("The request timed out before the form service confirmed it."));
       }, ms || 15000);
     });
     return Promise.race([fetch(url, opts), timeout]).finally(function () {
@@ -175,9 +175,9 @@
     var data = {};
     try { data = await res.json(); } catch (e) { data = {}; }
     if (!confirmed(data)) {
-      var msg = data.message || "FormSubmit did not confirm the estimate request.";
+      var msg = data.message || "The form service did not confirm the estimate request.";
       if (/activat/i.test(msg)) {
-        msg = "The form is waiting on a one-time activation click in the ND Construction inbox, so this request was not delivered.";
+        msg = "The form is waiting on a one-time activation click in the ND Construction inbox. This request was kept by the form service, but it is not in the inbox yet.";
       }
       throw new Error(msg);
     }
@@ -240,7 +240,7 @@
         location.href = thanks && thanks.value ? thanks.value : "request-estimate/thanks/";
       } catch (ex) {
         var raw = ex && ex.message ? ex.message : "";
-        if (ex && (ex.name === "AbortError" || /abort/i.test(raw))) raw = "The request timed out before FormSubmit confirmed it.";
+        if (ex && (ex.name === "AbortError" || /abort/i.test(raw))) raw = "The request timed out before the form service confirmed it.";
         showFallback(form, (raw || "The estimate request was not confirmed.") + " Your details are still on this page.");
         if (btn) { btn.disabled = false; btn.textContent = btn.dataset.label || "Send estimate request"; }
       }

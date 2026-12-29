@@ -30,7 +30,7 @@ def head(depth, title, desc, canonical, extra_schema=""):
 <meta charset="utf-8">
 <meta name="google-site-verification" content="WCgRIhiS7F0KLmqPXUPXfdO3L8cjYW-iHpI_uCzUSGQ" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>{title}</title>
+<title>🔨 {title}</title>
 <meta name="description" content="{desc}">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="{canonical}">
@@ -184,7 +184,7 @@ def form_html(depth, service_value=""):
     opts = "\n".join(
         f'<option value="{v}"{" selected" if v == service_value else ""}>{l}</option>' for v, l in options
     )
-    return f"""<form class="estimate-form" data-root="{r}" action="https://formsubmit.co/dff2f736cae556466f198e70a886eb67" method="POST" enctype="multipart/form-data" novalidate>
+    return f"""<form class="estimate-form" data-root="{r}" action="https://gforms.org/ndconstructionaz@gmail.com" method="POST" enctype="multipart/form-data" novalidate>
   <input type="hidden" name="lead_source" value="">
   <input type="hidden" name="utm_source" value="">
   <input type="hidden" name="utm_medium" value="">
@@ -531,7 +531,7 @@ def build_estimate():
   <div class="wrap hero-inner">
     <p class="eyebrow">Thank you</p>
     <h1 id="hero-h">Request confirmed.</h1>
-    <p class="lede" id="thanks-copy">FormSubmit confirmed this estimate request. ND Construction will follow up using the phone or email you sent. If you need us sooner, call (480) 580-5168.</p>
+    <p class="lede" id="thanks-copy">The form service confirmed this estimate request. ND Construction will follow up using the phone or email you sent. If you need us sooner, call (480) 580-5168.</p>
     <div class="btn-row">
       <a class="btn btn-primary" href="tel:+14805805168">Call (480) 580-5168</a>
       <a class="btn btn-outline" href="../../">Back to home</a>
@@ -624,7 +624,7 @@ def build_privacy():
   <div class="wrap prose">
     <p>When you send the estimate form, ND Construction receives your name, phone, email, project address or ZIP, service type, description, timeline, optional budget and any photos you attach. Those details are used to respond to your request.</p>
     <p>The form also records the page you sent it from and basic lead-source information such as UTM tags or the referring site. That tracking stays in your browser session and in the request itself. This site does not use advertising cookies or a paid analytics plan.</p>
-    <p>Phase 1 delivery emails the request to ndconstructionaz@gmail.com through FormSubmit, a free form-to-email service. Photos are sent as email attachments and are not kept by that service after delivery.</p>
+    <p>Phase 1 delivery emails the request to ndconstructionaz@gmail.com through GForms, a free form-to-email service. Photos are sent as email attachments. GForms keeps submissions for 30 days, then deletes them.</p>
     <p>Questions: <a href="mailto:ndconstructionaz@gmail.com">ndconstructionaz@gmail.com</a> or <a href="tel:+14805805168">(480) 580-5168</a>.</p>
   </div>
 </section>

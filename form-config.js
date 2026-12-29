@@ -1,13 +1,15 @@
 /* Lead-form delivery config.
-   Phase 1 (current): email via FormSubmit, including photo attachments.
-   Use the hashed FormSubmit alias, not the bare inbox address, in the action URL.
+   Phase 1 (current): email via GForms, including photo attachments.
+   FormSubmit was returning 521/timeouts, so delivery uses GForms.
+   Use the hashed alias after the live form is activated.
    Phase 2: set mode to "punchbillpro" and fill endpoint + formKey after owner approval.
    Keep email as fallback during the PunchBillPro pilot. */
 window.ND_LEAD_FORM = {
   mode: "email",
+  provider: "gforms",
   email: "ndconstructionaz@gmail.com",
-  formsubmitAlias: "dff2f736cae556466f198e70a886eb67",
-  formsubmitAction: "https://formsubmit.co/dff2f736cae556466f198e70a886eb67",
+  formsubmitAlias: "ehcc76f00f98vjy826awsdyc",
+  formsubmitAction: "https://gforms.org/ndconstructionaz@gmail.com",
   punchbillproEndpoint: "",
   formKey: "",
   thanksPath: "request-estimate/thanks/",
